@@ -1,0 +1,103 @@
+<?php 
+//activamos almacenamiento en el buffer
+ob_start();
+session_start();
+if (!isset($_SESSION['nombre'])) {
+  header("Location: login.html");
+}else{
+
+require 'header.php';
+if ($_SESSION['correspondencia']==1) {
+ ?>
+    <div class="content-wrapper">
+    <!-- Main content -->
+    <section class="content">
+
+      <!-- Default box -->
+      <div class="row">
+        <div class="col-md-12">
+      <div class="box">
+<div class="box-header with-border">
+      <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12"><h4> Registro de estudiantes de modalidad </h4> </div>
+	  <div class="form-group col-lg-4 col-md-4 col-sm-4 col-xs-12">
+	   <button class="btn btn-primary" onclick="mostrarform(true)"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Nuevo Estudiante</button>
+	  </div>
+	   
+</div>
+<!--box-header-->
+<!--centro-->
+<div class="panel-body table-responsive" id="listadoregistros">
+  <table id="tbllistado" class="table table-striped table-bordered table-condensed table-hover">
+    <thead>
+      <th>CI</th>
+      <th>ESTUDIANTE</th>
+	  <th>ACCION</th>
+	  
+     
+    </thead>
+    <tbody>
+    </tbody>
+       
+  </table>
+</div>
+<div class="panel-body" style="height: 400px;" id="formularioregistros">
+  <form action="" name="formulario" id="formulario" method="POST">
+    <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for=""><i class="fa fa-graduation-cap" aria-hidden="true"></i> Nombre</label>
+      <input class="form-control" type="hidden" name="codigotitulado" id="codigotitulado">
+      <input class="form-control" type="text" name="nombre" id="nombre" maxlength="100" placeholder="Nombre del proveedor" required>
+    </div>
+	<div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for=""><i class="fa fa-id-card-o" aria-hidden="true"></i> Carnet de Indentidad </label>
+      <input class="form-control" type="text" name="carnet" id="carnet" maxlength="100" placeholder="Nombre del proveedor" required>
+    </div>
+     <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for=""><i class="fa fa-mobile" aria-hidden="true"></i> Registro Universitario</label>
+      <input class="form-control" type="text" name="registro" id="registro" maxlength="100" placeholder="Número de Documento">
+    </div>
+    <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for="">Correo Electronico</label>
+      <input class="form-control" type="text" name="correo" id="correo" maxlength="70" placeholder="Direccion">
+    </div>
+	 <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for=""><i class="fa fa-mobile" aria-hidden="true"></i> Celular</label>
+      <input class="form-control" type="text" name="celular" id="celular" maxlength="100" placeholder="Número de Documento">
+    </div>
+    <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for="">Egreso</label>
+      <input class="form-control" type="text" name="egreso" id="egreso" maxlength="20" placeholder="Número de Telefono">
+    </div>
+	 <div class="form-group col-lg-6 col-md-6 col-xs-12">
+      <label for=""><i class="fa fa-globe" aria-hidden="true"></i> Extencion</label>
+     <select class="form-control select-picker" name="sexo" id="sexo" required>
+       <option value="Masculino">MASCULINO</option>
+       <option value="Femenino">FEMENINO</option>
+     </select>
+    </div>
+    <div class="form-group col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <button class="btn btn-primary" type="submit" id="btnGuardar"><i class="fa fa-save"></i>  Guardar</button>
+      <button class="btn btn-danger" onclick="cancelarform()" type="button"><i class="fa fa-arrow-circle-left"></i> Cancelar</button>
+    </div>
+  </form>
+</div>
+<!--fin centro-->
+      </div>
+      </div>
+      </div>
+      <!-- /.box -->
+
+    </section>
+    <!-- /.content -->
+  </div>
+<?php 
+}else{
+ require 'noacceso.php'; 
+}
+require 'footer.php';
+ ?>
+ <script src="scripts/titulado.js"></script>
+ <?php 
+}
+
+ob_end_flush();
+  ?>

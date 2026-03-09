@@ -1,0 +1,95 @@
+<?php
+//activamos almacenamiento en el buffer
+ob_start();
+session_start();
+if (!isset($_SESSION['nombre'])) {
+  header("Location: login.html");
+}else{
+
+
+require 'header.php';
+
+if ($_SESSION['correspondencia']==1) {
+
+ ?>
+    <div class="content-wrapper">
+    <!-- Main content -->
+    <section class="content">
+
+      <!-- Default box -->
+      <div class="row">
+        <div class="col-md-12">
+      <div class="box">
+<div class="box-header with-border">
+  <h1 class="box-title"> <i class="fa fa-print" aria-hidden="true"></i> Impresion de Correspondencia</h1>
+  <div class="box-tools pull-right">
+    
+  </div>
+</div>
+<!--box-header-->
+<!--centro-->
+<div class="panel-body table-responsive" id="listadoregistros">
+ 
+  
+   <div class="form-group col-lg-3 col-md-3 col-sm-6 col-xs-12">
+    <label>Fecha </label>
+    <input type="date" class="form-control" name="fecha_inicio" id="fecha_inicio" required>
+   </div>
+   <div class="form-inline col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-top: 24px !important;">
+    <button class="btn btn-primary" onclick="listar()"  >
+      Listar</button>
+	&nbsp;
+	&nbsp;
+	&nbsp;
+	
+	<button class="btn btn-primary" onclick="imprimir()"   name="btnimprimir" id="btnimprimir">
+      <i class="fa fa-print" aria-hidden="true" ></i> Imprimir</button>
+	
+   </div>
+  
+     
+  
+  <table id="tbllistado" class="table table-striped table-bordered table-condensed table-hover">
+    <thead>
+      <th>N°Registro</th>
+      <th>Remitente</th>
+      <th>Referencia</th>
+      <th>Hora Recepcion</th>
+      <th>Fojas</th>
+     
+    </thead>
+    <tbody>
+    </tbody>
+    <tfoot>
+      <th>N°Registro</th>
+      <th>Remitente</th>
+      <th>Referencia</th>
+      <th>Hora Recepcion</th>
+      <th>Fojas</th>
+    </tfoot>   
+  </table>
+</div>
+
+<!--fin centro-->
+      </div>
+      </div>
+      </div>
+      <!-- /.box -->
+
+    </section>
+    <!-- /.content -->
+  </div>
+<?php 
+}else{
+ require 'noacceso.php'; 
+}
+
+require 'footer.php';
+ ?>
+ <script src="scripts/imprimir.js"></script>
+ <?php 
+}
+
+ob_end_flush();
+  ?>
+
